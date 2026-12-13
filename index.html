@@ -19,14 +19,16 @@ header{position:sticky;top:0;z-index:5;background:#ffffffed;backdrop-filter:blur
 .links{display:flex;gap:24px;align-items:center;font-size:14px;color:#394765}.links a:hover{color:var(--blue)}
 .cta{background:var(--blue);color:#fff;padding:10px 18px;border-radius:12px;font-weight:600}
 .hero{background:linear-gradient(120deg,#eef2ff 0%,#fff 62%);padding:76px 0 68px;overflow:hidden}
-.heroGrid{display:grid;grid-template-columns:1.25fr .75fr;gap:42px;align-items:center}
-
- .heroImage{
+.heroGrid{display:flex;flex-direction:column;gap:30px;align-items:stretch}
+.heroImage{
+  display:block;
   width:100%;
-  height:320px;
+  height:420px;
   object-fit:cover;
-  border-radius:24px;
-  box-shadow:0 20px 45px #233f8730;
+  border-radius:0;
+  box-shadow:none;
+  margin-bottom:30px;
+
 }
 .eyebrow{display:inline-flex;background:#fff;border:1px solid #e3e8f4;color:var(--blue);border-radius:99px;padding:5px 14px;font-size:13px;font-weight:600}
 h1{font-size:clamp(32px,5vw,54px);line-height:1.35;color:var(--blue);margin:18px 0 14px}
@@ -86,10 +88,12 @@ footer{background:#172b61;color:#fff;padding:25px 0;text-align:center}footer sma
 <a class="cta" href="#contact">احجز / تواصل</a>
 </div></header>
 <main id="home">
-<section class="hero"><div class="wrap heroGrid">
-<div><span class="eyebrow" id="branch">فرع بيلا – سيدي مقداد</span><h1 id="heroTitle">رعاية طبية متكاملة… باهتمام يليق بكم</h1><p id="heroText">نضع صحتكم وراحتكم في مقدمة أولوياتنا، من خلال خدمات طبية متخصصة ورعاية قريبة منكم.</p><a class="cta" href="#contact">تواصل مع المركز</a>
-<div class="features"><div class="feature" id="insuranceText">متعاقدون مع شركات التأمين</div><div class="feature" id="emergencyText">إسعاف على مدار 24 ساعة</div></div></div>
+<section class="hero">
+<div class="wrap">
 <img class="heroImage" src="assets/hero-center.jpg" alt="واجهة المركز الحضاري الطبي">
+<div class="heroGrid"><div><span class="eyebrow" id="branch">فرع بيلا – سيدي مقداد</span><h1 id="heroTitle">رعاية طبية متكاملة… باهتمام يليق بكم</h1><p id="heroText">نضع صحتكم وراحتكم في مقدمة أولوياتنا، من خلال خدمات طبية متخصصة ورعاية قريبة منكم.</p><a class="cta" href="#contact">تواصل مع المركز</a>
+<div class="features"><div class="feature" id="insuranceText">متعاقدون مع شركات التأمين</div><div class="feature" id="emergencyText">إسعاف على مدار 24 ساعة</div></div></div>
+
 </div></section>
 <section id="about" class="about"><div class="wrap aboutGrid"><div><h2 id="slogan">رعايتكم صحتنا واهتمامنا</h2><p>نحرص في المركز الحضاري الطبي على تقديم خدمات طبية متكاملة ضمن بيئة مريحة، وباهتمام يضع المراجع واحتياجاته في المقام الأول.</p></div><div class="aboutPanel"><strong>اهتمام يبدأ منكم</strong><p>عيادات تخصصية وخدمات رعاية طبية، مع سهولة التواصل والوصول إلى المركز.</p></div></div></section>
 <section id="services"><div class="wrap"><div class="sectionHead"><h2>العيادات والخدمات</h2><p>مجموعة من الخدمات الطبية لتلبية احتياجاتكم</p></div><div class="cards" id="servicesList"></div></div></section>
