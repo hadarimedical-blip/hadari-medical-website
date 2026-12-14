@@ -116,6 +116,17 @@ section.contentSection{padding:76px 0}
   box-shadow:0 0 0 15px rgba(245,235,27,.04),0 0 0 30px rgba(245,235,27,.025);
   pointer-events:none
 }
+.cardImage{
+  display:block;width:calc(100% + 44px);height:158px;object-fit:cover;
+  margin:-22px -22px 18px;border-radius:17px 17px 0 0;
+  background:#dce3ef;
+}
+.cardImageFallback{
+  display:grid;place-items:center;width:calc(100% + 44px);height:158px;
+  margin:-22px -22px 18px;border-radius:17px 17px 0 0;
+  background:linear-gradient(135deg,#304d98,#142653);color:#f5eb1b;
+  font-size:38px;font-weight:700;
+}
 .cardTop{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .cardMark{
   width:45px;height:45px;display:grid;place-items:center;border-radius:13px;
@@ -181,6 +192,7 @@ footer small{color:#cbd6f1}
   .heroFeatures{grid-template-columns:1fr}
   section.contentSection{padding:52px 0}
   .cards,.aboutGrid,.contactGrid{grid-template-columns:1fr}
+  .cardImage,.cardImageFallback{height:190px}
   .aboutCopy,.aboutPanel,.contactBox{padding:22px}
 }
 @media(prefers-reduced-motion:reduce){
@@ -295,6 +307,24 @@ footer small{color:#cbd6f1}
 </footer>
 
 <script>
+// صور مؤقتة لكل اختصاص. يمكنكِ تبديل أي رابط لاحقاً دون تغيير بقية الموقع.
+const serviceImages = [
+  "assets/services/cardiology.jpg",
+  "assets/services/dermatology.jpg",
+  "assets/services/dentistry.jpg",
+  "assets/services/ophthalmology.jpg",
+  "assets/services/ent.jpg",
+  "assets/services/endocrinology.jpg",
+  "assets/services/internal-medicine.jpg",
+  "assets/services/pediatrics.jpg",
+  "assets/services/gynecology.jpg",
+  "assets/services/home-care.jpg",
+  "assets/services/laboratory.jpg",
+  "assets/services/physiotherapy.jpg",
+  "assets/services/radiology.jpg",
+  "assets/services/orthopedics.jpg"
+];
+
 async function loadSite(){
   try{
     const [siteRes,servicesRes]=await Promise.all([
@@ -348,6 +378,18 @@ async function loadSite(){
       arrow.textContent='+';
       top.append(mark,arrow);
 
+      const image=document.createElement('img');
+      image.className='cardImage';
+      image.src=serviceImages[i] || serviceImages[0];
+      image.alt='صورة توضيحية لـ ' + (item.title || 'الخدمة الطبية');
+      image.loading='lazy';
+      image.onerror=()=>{
+        const fallback=document.createElement('div');
+        fallback.className='cardImageFallback';
+        fallback.textContent='✚';
+        image.replaceWith(fallback);
+      };
+
       const h=document.createElement('h3');
       h.textContent=item.title || 'خدمة طبية';
 
@@ -377,7 +419,7 @@ async function loadSite(){
         }
       });
 
-      article.append(top,h,p,hint,details);
+      article.append(image,top,h,p,hint,details);
       list.append(article);
     });
 
