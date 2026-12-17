@@ -307,7 +307,89 @@ footer small{color:#cbd6f1}
 </footer>
 
 <script>
-// صور مؤقتة لكل اختصاص. يمكنكِ تبديل أي رابط لاحقاً دون تغيير بقية الموقع.
+// بيانات الموقع مضمّنة داخل الصفحة حتى لا يتوقف ظهور العيادات عند تعذّر جلب ملفات JSON.
+const siteData = {
+  "centerName": "المركز الحضاري الطبي",
+  "subtitle": "للعيادات التخصصية الشاملة والرعاية الطبية المنزلية",
+  "slogan": "رعايتكم صحتنا واهتمامنا",
+  "heroTitle": "رعاية طبية متكاملة… باهتمام يليق بكم",
+  "heroText": "نضع صحتكم وراحتكم في مقدمة أولوياتنا، من خلال خدمات طبية متخصصة ورعاية قريبة منكم.",
+  "branch": "فرع بيلا – سيدي مقداد",
+  "address": "بيلا – سيدي مقداد – دخلة جامع سيدي مقداد – بعد 100 متر باتجاه بيت سحم",
+  "phone1": "0947428219",
+  "phone2": "0932549598",
+  "landline1": "6431117",
+  "landline2": "643111",
+  "landline3": "6438111",
+  "labPhone": "0983439167",
+  "insuranceText": "متعاقدون مع شركات التأمين",
+  "emergencyText": "إسعاف على مدار 24 ساعة"
+};
+const servicesData = [
+  {
+    "title": "العيادة القلبية",
+    "description": "تشخيص ومتابعة أمراض القلب والأوعية الدموية."
+  },
+  {
+    "title": "العيادة الجلدية",
+    "description": "تشخيص وعلاج الأمراض الجلدية والعناية بالبشرة.",
+    "details": "علاج أمراض الشعر والجلد والأظافر\nبلازما\nدرمابـين\nبوتوكس\nميزوثيرابي\nإبر نضارة\nفيلر\nمحفزات كولاجين"
+  },
+  {
+    "title": "عيادة الأسنان",
+    "description": "خدمات طب الأسنان والعلاجات التخصصية والتجميلية."
+  },
+  {
+    "title": "العيادة العينية",
+    "description": "فحص وتشخيص أمراض العيون ومتابعة صحة النظر.",
+    "details": "فحص شامل للعين\nتصحيح النظر بالليزر"
+  },
+  {
+    "title": "عيادة الأذن والأنف والحنجرة",
+    "description": "تشخيص وعلاج أمراض الأذن والأنف والحنجرة.",
+    "details": "أمراض وجراحة الأنف والأذن والحنجرة\nجراحة الرأس والعنق\nتجميل الأنف بأحدث التقنيات"
+  },
+  {
+    "title": "عيادة الغدد الصماء (الغدة)",
+    "description": "تشخيص ومتابعة اضطرابات الغدة الدرقية والغدد الصماء.",
+    "details": "معالجة الداء السكري\nارتفاع التوتر الشرياني\nأمراض الغدد الدرقية والنخامية والكظرية\nتخلخل العظام واضطرابات الكلس\nقصر القامة وتأخر النمو\nالشعرانية\nاضطرابات البلوغ\nاضطرابات الطمث"
+  },
+  {
+    "title": "عيادة الداخلية",
+    "description": "تشخيص ومتابعة الأمراض الباطنية والحالات الصحية العامة."
+  },
+  {
+    "title": "عيادة الأطفال",
+    "description": "رعاية صحية وفحوصات ومتابعة طبية للأطفال."
+  },
+  {
+    "title": "عيادة النسائية",
+    "description": "متابعة صحة المرأة وتقديم خدمات طب النساء.",
+    "details": "رعاية الحوامل\nمعالجة العقم\nكشف مبكر عن السرطان\nإجراءات نسائية تجميلية\nالجراحة النسائية"
+  },
+  {
+    "title": "الرعاية الطبية المنزلية",
+    "description": "خدمات الرعاية والمتابعة الطبية في المنزل."
+  },
+  {
+    "title": "المخبر الطبي",
+    "description": "تحاليل مخبرية وخدمات تشخيصية بدقة واهتمام."
+  },
+  {
+    "title": "الإسعاف الطبي",
+    "description": "خدمة الإسعاف متاحة على مدار 24 ساعة.",
+    "details": "استقبال الحالات الطارئة الإسعافية\nكسور\nخلوع\nجروح\nحروق\nبإشراف طبيب جراح عظمية"
+  },
+  {
+    "title": "قسم العلاج الفيزيائي",
+    "description": "جلسات علاج وتأهيل حركي بإشراف مختصين."
+  },
+  {
+    "title": "العيادة العظمية",
+    "description": "تنظير المفاصل وتبديل المفاصل، علاج الكسور والخلوع، آلام ومشكلات العمود الفقري، التشوهات الولادية، أمراض الروماتيزم، أورام العظام والقدم السكرية.",
+    "details": "تنظير وتبديل مفاصل\nكسور\nخلوع\nآلام العمود الفقري\nتشوهات ولادية\nأمراض الروماتيزم\nأورام العظام\nمعالجة القدم السكرية"
+  }
+];
 const serviceImages = [
   "assets/services/cardiology.jpg",
   "assets/services/dermatology.jpg",
@@ -320,140 +402,122 @@ const serviceImages = [
   "assets/services/gynecology.jpg",
   "assets/services/home-care.jpg",
   "assets/services/laboratory.jpg",
+  "",
   "assets/services/physiotherapy.jpg",
-  "assets/services/radiology.jpg",
   "assets/services/orthopedics.jpg"
 ];
 
-async function loadSite(){
-  try{
-    const [siteRes,servicesRes]=await Promise.all([
-      fetch('data/site.json'),
-      fetch('data/services.json')
-    ]);
-    if(!siteRes.ok || !servicesRes.ok) throw new Error('تعذر الوصول إلى ملفات البيانات');
-    const s=await siteRes.json();
-    const services=await servicesRes.json();
+function loadSite(){
+  const s = siteData;
+  const put = (id, val) => {
+    const el = document.getElementById(id);
+    if (el && val !== undefined && val !== null && val !== '') el.textContent = val;
+  };
+  put('centerName', s.centerName);
+  put('subtitle', s.subtitle);
+  put('heroTitle', s.heroTitle);
+  put('heroText', s.heroText);
+  put('branch', s.branch);
+  put('contactBranch', s.branch);
+  put('address', s.address);
+  put('slogan', s.slogan);
+  put('insuranceText', s.insuranceText);
+  put('emergencyText', s.emergencyText);
+  put('footerName', s.centerName);
+  put('footerSlogan', s.slogan);
+  if (s.logo) document.getElementById('logo').src = s.logo;
 
-    const put=(id,val)=>{
-      const el=document.getElementById(id);
-      if(el && val!==undefined && val!==null && val!=='') el.textContent=val;
-    };
+  const list = document.getElementById('servicesList');
+  list.innerHTML = '';
+  servicesData.forEach((item, i) => {
+    const article = document.createElement('article');
+    article.className = 'card';
+    article.setAttribute('role', 'button');
+    article.setAttribute('tabindex', '0');
+    article.setAttribute('aria-expanded', 'false');
 
-    put('centerName',s.centerName);
-    put('subtitle',s.subtitle);
-    put('heroTitle',s.heroTitle);
-    put('heroText',s.heroText);
-    put('branch',s.branch);
-    put('contactBranch',s.branch);
-    put('address',s.address);
-    put('slogan',s.slogan);
-    put('insuranceText',s.insuranceText);
-    put('emergencyText',s.emergencyText);
-    put('footerName',s.centerName);
-    put('footerSlogan',s.slogan);
-
-    if(s.logo) document.getElementById('logo').src=s.logo;
-
-    const list=document.getElementById('servicesList');
-    list.innerHTML='';
-
-    services.forEach((item,i)=>{
-      const article=document.createElement('article');
-      article.className='card';
-      article.setAttribute('role','button');
-      article.setAttribute('tabindex','0');
-      article.setAttribute('aria-expanded','false');
-
-      const top=document.createElement('div');
-      top.className='cardTop';
-
-      const mark=document.createElement('div');
-      mark.className='cardMark';
-      mark.textContent=String(i+1).padStart(2,'0');
-
-      const arrow=document.createElement('span');
-      arrow.className='cardArrow';
-      arrow.setAttribute('aria-hidden','true');
-      arrow.textContent='+';
-      top.append(mark,arrow);
-
-      const image=document.createElement('img');
-      image.className='cardImage';
-      image.src=serviceImages[i] || serviceImages[0];
-      image.alt='صورة توضيحية لـ ' + (item.title || 'الخدمة الطبية');
-      image.loading='lazy';
-      image.onerror=()=>{
-        const fallback=document.createElement('div');
-        fallback.className='cardImageFallback';
-        fallback.textContent='✚';
+    const imagePath = serviceImages[i];
+    if (imagePath) {
+      const image = document.createElement('img');
+      image.className = 'cardImage';
+      image.src = imagePath;
+      image.alt = 'صورة توضيحية لـ ' + (item.title || 'الخدمة الطبية');
+      image.loading = 'lazy';
+      image.onerror = () => {
+        const fallback = document.createElement('div');
+        fallback.className = 'cardImageFallback';
+        fallback.textContent = '✚';
         image.replaceWith(fallback);
       };
-
-      const h=document.createElement('h3');
-      h.textContent=item.title || 'خدمة طبية';
-
-      const p=document.createElement('p');
-      p.textContent=item.description || '';
-
-      const hint=document.createElement('span');
-      hint.className='cardHint';
-      hint.textContent='اضغط لعرض التفاصيل';
-
-      const details=document.createElement('div');
-      details.className='cardDetails';
-      details.hidden=true;
-      details.textContent=item.details || 'لا توجد تفاصيل إضافية حالياً.';
-
-      const toggleDetails=()=>{
-        details.hidden=!details.hidden;
-        article.setAttribute('aria-expanded',String(!details.hidden));
-        arrow.textContent=details.hidden?'+':'−';
-      };
-
-      article.addEventListener('click',toggleDetails);
-      article.addEventListener('keydown',(event)=>{
-        if(event.key==='Enter' || event.key===' '){
-          event.preventDefault();
-          toggleDetails();
-        }
-      });
-
-      article.append(image,top,h,p,hint,details);
-      list.append(article);
-    });
-
-    const phoneData=[
-      ['الموبايل الأول',s.phone1],
-      ['الموبايل الثاني',s.phone2],
-      ['الرقم الأرضي الأول',s.landline1],
-      ['الرقم الأرضي الثاني',s.landline2],
-      ['الرقم الأرضي الثالث',s.landline3],
-      ['المخبر',s.labPhone]
-    ];
-    const phoneWrap=document.getElementById('phones');
-    phoneWrap.innerHTML='';
-    phoneData.filter(x=>x[1]).forEach(([label,num])=>{
-      const row=document.createElement('div');
-      row.className='contactLine';
-      const span=document.createElement('span');
-      span.textContent=label;
-      const a=document.createElement('a');
-      a.href='tel:'+String(num).replace(/[^0-9+]/g,'');
-      a.textContent=num;
-      row.append(span,a);
-      phoneWrap.append(row);
-    });
-    if(!phoneWrap.children.length){
-      phoneWrap.textContent='سيتم إضافة أرقام التواصل قريباً.';
+      article.append(image);
+    } else {
+      const fallback = document.createElement('div');
+      fallback.className = 'cardImageFallback';
+      fallback.textContent = '✚';
+      article.append(fallback);
     }
-  }catch(e){
-    console.error('تعذر تحميل بيانات الموقع',e);
-    const list=document.getElementById('servicesList');
-    if(list) list.innerHTML='<div class="doctorsNote">تعذر تحميل العيادات حالياً. يرجى تحديث الصفحة لاحقاً.</div>';
-  }
+
+    const top = document.createElement('div');
+    top.className = 'cardTop';
+    const mark = document.createElement('div');
+    mark.className = 'cardMark';
+    mark.textContent = String(i + 1).padStart(2, '0');
+    const arrow = document.createElement('span');
+    arrow.className = 'cardArrow';
+    arrow.setAttribute('aria-hidden', 'true');
+    arrow.textContent = '+';
+    top.append(mark, arrow);
+
+    const h = document.createElement('h3');
+    h.textContent = item.title || 'خدمة طبية';
+    const p = document.createElement('p');
+    p.textContent = item.description || '';
+    const hint = document.createElement('span');
+    hint.className = 'cardHint';
+    hint.textContent = 'اضغط لعرض التفاصيل';
+    const details = document.createElement('div');
+    details.className = 'cardDetails';
+    details.hidden = true;
+    details.textContent = item.details || 'لا توجد تفاصيل إضافية حالياً.';
+
+    const toggleDetails = () => {
+      details.hidden = !details.hidden;
+      article.setAttribute('aria-expanded', String(!details.hidden));
+      arrow.textContent = details.hidden ? '+' : '−';
+    };
+    article.addEventListener('click', toggleDetails);
+    article.addEventListener('keydown', event => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        toggleDetails();
+      }
+    });
+    article.append(top, h, p, hint, details);
+    list.append(article);
+  });
+
+  const phoneData = [
+    ['الموبايل الأول', s.phone1], ['الموبايل الثاني', s.phone2],
+    ['الرقم الأرضي الأول', s.landline1], ['الرقم الأرضي الثاني', s.landline2],
+    ['الرقم الأرضي الثالث', s.landline3], ['المخبر', s.labPhone]
+  ];
+  const phoneWrap = document.getElementById('phones');
+  phoneWrap.innerHTML = '';
+  phoneData.filter(x => x[1]).forEach(([label, num]) => {
+    const row = document.createElement('div');
+    row.className = 'contactLine';
+    const span = document.createElement('span');
+    span.textContent = label;
+    const a = document.createElement('a');
+    a.href = 'tel:' + String(num).replace(/[^0-9+]/g, '');
+    a.textContent = num;
+    row.append(span, a);
+    phoneWrap.append(row);
+  });
+  if (!phoneWrap.children.length) phoneWrap.textContent = 'سيتم إضافة أرقام التواصل قريباً.';
 }
-loadSite();
+
+document.addEventListener('DOMContentLoaded', loadSite);
 </script>
 </body>
 </html>
