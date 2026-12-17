@@ -127,6 +127,9 @@ section.contentSection{padding:76px 0}
   background:linear-gradient(135deg,#304d98,#142653);color:#f5eb1b;
   font-size:38px;font-weight:700;
 }
+.cardImageFallback.emptyPhoto{
+  background:linear-gradient(135deg,#233f87,#142653);
+}
 .cardTop{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .cardMark{
   width:45px;height:45px;display:grid;place-items:center;border-radius:13px;
@@ -376,6 +379,10 @@ const servicesData = [
     "description": "تحاليل مخبرية وخدمات تشخيصية بدقة واهتمام."
   },
   {
+    "title": "قسم الأشعة",
+    "description": "خدمات التصوير الطبي والفحوصات الشعاعية."
+  },
+  {
     "title": "الإسعاف الطبي",
     "description": "خدمة الإسعاف متاحة على مدار 24 ساعة.",
     "details": "استقبال الحالات الطارئة الإسعافية\nكسور\nخلوع\nجروح\nحروق\nبإشراف طبيب جراح عظمية"
@@ -391,19 +398,20 @@ const servicesData = [
   }
 ];
 const serviceImages = [
-  "assets/services/cardiology.jpg",
-  "assets/services/dermatology.jpg",
-  "assets/services/dentistry.jpg",
+  "", // القلبية: ننتظر صورة المركز
+  "", // الجلدية: لم تصل صورتها بعد
+  "", // الأسنان: نحتاج ملف الصورة الأصلية المعتمد
   "assets/services/ophthalmology.jpg",
   "assets/services/ent.jpg",
-  "assets/services/endocrinology.jpg",
-  "assets/services/internal-medicine.jpg",
-  "assets/services/pediatrics.jpg",
+  "", // الغدد الصماء: لم تصل صورتها بعد
+  "", // الداخلية: لم تصل صورتها بعد
+  "", // الأطفال: لم تصل صورتها بعد
   "assets/services/gynecology.jpg",
-  "assets/services/home-care.jpg",
+  "", // الرعاية المنزلية: لم تصل صورتها بعد
   "assets/services/laboratory.jpg",
-  "",
-  "assets/services/physiotherapy.jpg",
+  "assets/services/radiology.jpg",
+  "", // الإسعاف: ننتظر صورة المركز
+  "", // العلاج الفيزيائي: لم تصل صورته بعد
   "assets/services/orthopedics.jpg"
 ];
 
@@ -445,15 +453,15 @@ function loadSite(){
       image.loading = 'lazy';
       image.onerror = () => {
         const fallback = document.createElement('div');
-        fallback.className = 'cardImageFallback';
-        fallback.textContent = '✚';
+        fallback.className = 'cardImageFallback emptyPhoto';
+        fallback.setAttribute('aria-hidden', 'true');
         image.replaceWith(fallback);
       };
       article.append(image);
     } else {
       const fallback = document.createElement('div');
-      fallback.className = 'cardImageFallback';
-      fallback.textContent = '✚';
+      fallback.className = 'cardImageFallback emptyPhoto';
+      fallback.setAttribute('aria-hidden', 'true');
       article.append(fallback);
     }
 
